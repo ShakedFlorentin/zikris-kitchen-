@@ -13,7 +13,7 @@ The page opens the way their work does.
 - **Work:** on desktop the section pins and five kitchens pass by as you scroll, each panel turning like a door as it crosses the middle. On phones it is a swipe row with the same motion. Click a kitchen for a full-screen gallery.
 - **Workshop:** a statement that lights up word by word, beside a photo that is uncovered as you scroll.
 - **How it works:** four steps under a line that lights up like an under-cabinet LED strip.
-- **Customer quote, contact, footer.**
+- **Customer quote** beside a swipeable row of photos, then contact and footer.
 
 ## Contact form
 
@@ -36,7 +36,7 @@ These hold the GitHub Pages address and need the new one:
 - `index.html`: the page, with inline CSS and JS.
 - `404.html`, `robots.txt`, `sitemap.xml`, `.nojekyll`: GitHub Pages housekeeping.
 - `assets/`: logo, project photos, favicon, touch icon and the share image (`og.jpg`).
-- `assets/fonts/`: Frank Ruhl Libre and Assistant, self-hosted (SIL Open Font License).
+- `assets/fonts/`: Rubik and Assistant, self-hosted (SIL Open Font License).
 - `assets/vendor/`: self-hosted libraries. The site makes no third-party requests.
   - GSAP 3.15.0 with ScrollTrigger and SplitText: free including plugins, under the [GSAP standard license](https://gsap.com/standard-license).
   - Lenis 1.3.27 (MIT).

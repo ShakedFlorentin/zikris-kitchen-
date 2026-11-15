@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/frankruhl-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/rubik-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/assistant-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {
@@ -56,8 +56,8 @@
    GSAP + Lenis drive the motion; the page is complete without them.
    One dark room on purpose: the logo is cream on transparent.
    ========================================================================== */
-@font-face { font-family: "Frank Ruhl Libre"; font-style: normal; font-weight: 300 900; font-display: swap; src: url(assets/fonts/frankruhl-hebrew.woff2) format("woff2"); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
-@font-face { font-family: "Frank Ruhl Libre"; font-style: normal; font-weight: 300 900; font-display: swap; src: url(assets/fonts/frankruhl-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+@font-face { font-family: "Rubik"; font-style: normal; font-weight: 300 900; font-display: swap; src: url(assets/fonts/rubik-hebrew.woff2) format("woff2"); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: "Rubik"; font-style: normal; font-weight: 300 900; font-display: swap; src: url(assets/fonts/rubik-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
 @font-face { font-family: "Assistant"; font-style: normal; font-weight: 200 800; font-display: swap; src: url(assets/fonts/assistant-hebrew.woff2) format("woff2"); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
 @font-face { font-family: "Assistant"; font-style: normal; font-weight: 200 800; font-display: swap; src: url(assets/fonts/assistant-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
 
@@ -72,7 +72,7 @@
   --line: rgba(243, 236, 217, 0.13);
   --on-brass: #17120c;
   --door: #ebe4d3;
-  --font-display: "Frank Ruhl Libre", "David", "Times New Roman", serif;
+  --font-display: "Rubik", "Assistant", "Segoe UI", Arial, sans-serif;
   --font-body: "Assistant", "Segoe UI", Arial, sans-serif;
   --ease: cubic-bezier(.16, 1, .3, 1);
   --gutter: clamp(20px, 4vw, 56px);
@@ -188,7 +188,7 @@ nav.main .btn { padding: 12px 22px; font-size: .9rem; }
 /* ---------- hero: three cabinets that open ---------- */
 .hero { position: relative; overflow: clip; padding-block: clamp(14px, 2.4vh, 34px) 0; isolation: isolate; }
 .hero-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 23rem); gap: clamp(24px, 4vw, 70px); align-items: end; }
-h1 { font-size: clamp(2.9rem, min(9.4vw, 16.5vh), 9.4rem); line-height: .98; letter-spacing: -.012em; }
+h1 { font-size: clamp(2.9rem, min(8.4vw, 15vh), 8.4rem); line-height: 1.02; letter-spacing: -.02em; }
 h1 .line { display: block; overflow: hidden; padding-block: .06em .2em; margin-block: -.06em -.2em; white-space: nowrap; }
 h1 .accent { color: var(--brass); }
 .hero-side { padding-bottom: clamp(6px, 1.4vh, 18px); }
@@ -318,8 +318,20 @@ html.a11y-contrast .bigword { display: none; }
 /* ---------- a customer ---------- */
 .said { padding-block: clamp(80px, 11vw, 150px); }
 .quote { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: clamp(36px, 7vw, 110px); align-items: center; }
-.quote .photo { margin: 0; max-width: 380px; justify-self: center; width: 100%; }
-.quote .photo .frame { aspect-ratio: 3 / 4; }
+.quote .photo { max-width: 400px; justify-self: center; width: 100%; min-width: 0; }
+.swipe { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; }
+.swipe::-webkit-scrollbar { display: none; }
+.swipe.dragging { scroll-snap-type: none; cursor: grabbing; }
+.swipe .frame { flex: 0 0 84%; margin: 0; aspect-ratio: 3 / 4; scroll-snap-align: start; }
+.swipe img { user-select: none; -webkit-user-drag: none; }
+.swipe-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; }
+.swipe-bar button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: none; font-size: 1.15rem; cursor: pointer; transition: border-color .3s, opacity .3s; }
+.swipe-bar button:hover { border-color: var(--brass); }
+.swipe-bar button:disabled { opacity: .3; cursor: default; }
+.dots { display: flex; gap: 10px; align-items: center; }
+.dots i { width: 6px; height: 6px; background: var(--line); transform: rotate(45deg); transition: background .4s, scale .4s; }
+.dots i.on { background: var(--brass); scale: 1.5; }
+html.no-js .swipe-bar { display: none; }
 .quote .mark { font: 300 8rem/1 var(--font-display); color: var(--brass); display: block; height: .5em; }
 blockquote { margin: 0 0 28px; font: 300 clamp(2rem, 4.6vw, 4rem)/1.2 var(--font-display); text-wrap: balance; }
 cite { font-style: normal; color: var(--muted); display: flex; align-items: center; gap: 14px; }
@@ -565,9 +577,20 @@ dialog.sheet .date { color: var(--muted); font-size: .875rem; margin-top: 22px; 
   <!-- A CUSTOMER -->
   <section class="said" aria-labelledby="said-h">
     <div class="wrap quote">
-      <figure class="photo" data-rv>
-        <div class="frame"><img loading="lazy" decoding="async" src="assets/classic-3.webp" width="768" height="1024" alt="מטבח לבן קלאסי עם ידיות זהב ותאורה מתחת לארונות העליונים"></div>
-      </figure>
+      <div class="photo">
+        <div class="swipe" id="swipe" tabindex="0" role="group" aria-roledescription="קרוסלה" aria-label="תמונות ממטבחים שבנינו" data-lenis-prevent-horizontal>
+          <figure class="frame"><img loading="lazy" decoding="async" draggable="false" src="assets/classic-3.webp" width="768" height="1024" alt="מטבח לבן קלאסי עם ידיות זהב ותאורה מתחת לארונות העליונים"></figure>
+          <figure class="frame"><img loading="lazy" decoding="async" draggable="false" src="assets/classic-1.webp" width="768" height="1024" alt="קיר ארונות לבן בסגנון קלאסי עם ידיות זהב וויטרינה מוארת"></figure>
+          <figure class="frame"><img loading="lazy" decoding="async" draggable="false" src="assets/oak-1.webp" width="768" height="1024" alt="מטבח לבן עם ארון עליון ירוק-אפור ומדפי אלון פתוחים"></figure>
+          <figure class="frame"><img loading="lazy" decoding="async" draggable="false" src="assets/galley-1.webp" width="768" height="1024" alt="מטבח ארוך בגוון בהיר עם ספריית בר מוארת מעץ"></figure>
+          <figure class="frame"><img loading="lazy" decoding="async" draggable="false" src="assets/minimal-1.webp" width="768" height="1024" alt="מטבח לבן חלק בלי ידיות עם משטח בגימור שיש"></figure>
+        </div>
+        <div class="swipe-bar">
+          <button type="button" id="sw-prev" aria-label="התמונה הקודמת">→</button>
+          <span class="dots" id="sw-dots" aria-hidden="true"></span>
+          <button type="button" id="sw-next" aria-label="התמונה הבאה">←</button>
+        </div>
+      </div>
       <div>
         <p class="eyebrow" id="said-h" data-rv>לקוחות</p>
         <span class="mark" aria-hidden="true">”</span>
@@ -582,7 +605,7 @@ dialog.sheet .date { color: var(--muted); font-size: .875rem; margin-top: 22px; 
     <div class="wrap contact">
       <div data-rv>
         <p class="eyebrow">יצירת קשר</p>
-        <h2 id="contact-h">רוצים מטבח? דברו עם דין.</h2>
+        <h2 id="contact-h">דברו איתנו</h2>
         <p class="phone"><a href="tel:+972509358333">050-935-8333</a></p>
         <p class="muted">מדידה והדמיה בלי תשלום · ירושלים, עובדים בכל הארץ</p>
         <div class="ctas">
@@ -594,7 +617,7 @@ dialog.sheet .date { color: var(--muted); font-size: .875rem; margin-top: 22px; 
       </div>
       <form class="lead" id="lead" novalidate data-rv>
         <h3>או שנחזור אליכם</h3>
-        <p class="note">השאירו שם וטלפון. ההודעה נשלחת לדין בוואטסאפ.</p>
+        <p class="note">השאירו שם וטלפון. ההודעה נשלחת אלינו בוואטסאפ.</p>
         <label for="f-name">שם<input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name" role="alert"></span></label>
         <label for="f-phone">טלפון<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" required aria-describedby="e-phone"><span class="err" id="e-phone" role="alert"></span></label>
         <label for="f-type">מה צריך?
@@ -767,6 +790,42 @@ dialog.sheet .date { color: var(--muted); font-size: .875rem; margin-top: 22px; 
     }
   });
 
+  /* ---------- swipe row of photos beside the customer quote ---------- */
+  (function () {
+    var sw = $("#swipe"), slides = $$(".frame", sw), dots = $("#sw-dots"), prev = $("#sw-prev"), next = $("#sw-next");
+    slides.forEach(function () { dots.appendChild(document.createElement("i")); });
+    var dotEls = $$("i", dots);
+    function active() { /* the slide whose leading (right) edge is nearest the row's leading edge */
+      var edge = sw.getBoundingClientRect().right, best = 0, bd = Infinity;
+      slides.forEach(function (f, k) { var d = Math.abs(f.getBoundingClientRect().right - edge); if (d < bd) { bd = d; best = k; } });
+      if (Math.abs(sw.scrollLeft) >= sw.scrollWidth - sw.clientWidth - 2) best = slides.length - 1;
+      return best;
+    }
+    function sync() { var k = active(); dotEls.forEach(function (d, i) { d.classList.toggle("on", i === k); }); prev.disabled = k === 0; next.disabled = k === slides.length - 1; }
+    function to(k) { slides[clamp(0, slides.length - 1, k)].scrollIntoView({ behavior: still() ? "auto" : "smooth", inline: "start", block: "nearest" }); }
+    prev.addEventListener("click", function () { to(active() - 1); });
+    next.addEventListener("click", function () { to(active() + 1); });
+    sw.addEventListener("scroll", function () { requestAnimationFrame(sync); }, { passive: true });
+    sw.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") { e.preventDefault(); to(active() + 1); } else if (e.key === "ArrowRight") { e.preventDefault(); to(active() - 1); } });
+    /* mouse: drag the row like a swipe */
+    var drag = null;
+    sw.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse" || e.button !== 0) return; drag = { x: e.clientX, left: sw.scrollLeft, moved: false }; });
+    window.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) > 4) { drag.moved = true; sw.classList.add("dragging"); }
+      if (drag.moved) sw.scrollLeft = drag.left - dx;
+    });
+    window.addEventListener("pointerup", function () {
+      if (!drag) return;
+      var moved = drag.moved; drag = null;
+      if (!moved) return;
+      to(active());
+      setTimeout(function () { sw.classList.remove("dragging"); }, 450);
+    });
+    sync();
+  })();
+
   /* ---------- accessibility statement ---------- */
   var sheet = $("#statement-dlg");
   $$("[data-open-statement]").forEach(function (b) {
@@ -829,6 +888,7 @@ dialog.sheet .date { color: var(--muted); font-size: .875rem; margin-top: 22px; 
       if (playIntro) {
         var tl = gsap.timeline({ defaults: { ease: "expo.out" } });
         tl.from(h1Split.chars, { yPercent: 125, rotate: 5, duration: 1.5, stagger: .028 }, .1)
+          .from(".cab", { scale: .8, autoAlpha: 0, duration: 1.1, ease: "back.out(1.7)", stagger: { each: .12, from: "center" } }, .1)
           .fromTo(".cab", { "--open": 0 }, { "--open": 1, duration: 2.1, ease: "power3.inOut", stagger: { each: .16, from: "center" } }, .5)
           .fromTo(cabinet, { "--lit": 0 }, { "--lit": 1, duration: 2.4, ease: "power2.out" }, .9)
           .from("[data-intro]", { autoAlpha: 0, y: 22, duration: 1.3, stagger: .1 }, .8);
@@ -836,13 +896,22 @@ dialog.sheet .date { color: var(--muted); font-size: .875rem; margin-top: 22px; 
       root.classList.remove("intro-pending");
 
       /* ---- hero: the photos drift inside their cabinets as you scroll away ---- */
-      gsap.fromTo(".cab .inside img", { yPercent: 0 }, { yPercent: -13, ease: "none", scrollTrigger: { trigger: cabinet, start: "top 70%", end: "bottom top", scrub: true } });
+      gsap.fromTo(".cab .inside img", { yPercent: 0, scale: 1 }, { yPercent: -13, scale: 1.16, ease: "none", scrollTrigger: { trigger: cabinet, start: "top 70%", end: "bottom top", scrub: true } });
+      /* each cabinet lifts at its own pace, so the row breaks step as the page moves */
+      $$(".cab", cabinet).forEach(function (c, i) {
+        gsap.fromTo(c, { y: 0 }, { y: [-46, -120, -78][i], ease: "none", immediateRender: false, scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: .8 } });
+      });
       gsap.to(".hero-top", { yPercent: -10, autoAlpha: .2, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 } });
 
       /* ---- generic reveals ---- */
       $$("[data-rv]").forEach(function (el) {
         gsap.from(el, { autoAlpha: 0, y: 40, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 92%", once: true } });
       });
+
+      /* ---- photos pop into place as you reach them ---- */
+      gsap.from(".piece .frame, .end-card", { scale: .78, y: 70, autoAlpha: 0, duration: 1.15, ease: "back.out(1.6)", stagger: .09, scrollTrigger: { trigger: "#procession", start: "top 84%", once: true } });
+      gsap.from("#swipe .frame", { scale: .8, y: 60, autoAlpha: 0, duration: 1.15, ease: "back.out(1.6)", stagger: .1, scrollTrigger: { trigger: "#swipe", start: "top 86%", once: true } });
+      gsap.from(".swipe-bar", { autoAlpha: 0, duration: 1, delay: .5, scrollTrigger: { trigger: "#swipe", start: "top 86%", once: true } });
 
       /* ---- materials strip: drifts slowly, quickens and reverses with your scroll ---- */
       var drift = gsap.to("#details", { xPercent: -50, duration: 70, ease: "none", repeat: -1 });
